@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHero Gen Z - Complete App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .screen-transition {
+            transition: all 0.5s ease-in-out;
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .eco-gradient {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
+        }
+        
+        .nature-bg {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .login-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-screen login-bg flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">🌍</div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">EcoHero Gen Z</h1>
+                <p class="text-gray-600">Selamatkan bumi dengan cara seru!</p>
+            </div>
+            
+            <div id="login-form">
+                <h2 class="text-xl font-semibold mb-6 text-center">Masuk ke Akun</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Username</label>
+                        <input type="text" id="login-username" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Masukkan username" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="login-password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Masukkan password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white p-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                        Masuk 🚀
+                    </button>
+                </form>
+                <div class="text-center mt-4">
+                    <button onclick="showRegister()" class="text-green-600 hover:text-green-700 font-medium">
+                        Belum punya akun? Daftar di sini
+                    </button>
+                </div>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h2 class="text-xl font-semibold mb-6 text-center">Buat Akun Baru</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Nama Lengkap</label>
+                        <input type="text" id="register-name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Nama lengkap" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Username</label>
+                        <input type="text" id="register-username" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Pilih username" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="register-email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Email" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="register-password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Buat password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white p-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                        Daftar 🌱
+                    </button>
+                </form>
+                <div class="text-center mt-4">
+                    <button onclick="showLogin()" class="text-green-600 hover:text-green-700 font-medium">
+                        Sudah punya akun? Masuk di sini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="main-app" class="hidden">
+        <!-- Navigation Header -->
+        <div class="bg-white shadow-lg p-4 sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-green-600">🌍 EcoHero Gen Z</h1>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-600">Halo, <span id="user-name" class="font-semibold"></span>!</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                            🌟 <span id="user-score">0</span> poin
+                        </span>
+                    </div>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors text-sm">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen Container -->
+        <div class="max-w-4xl mx-auto p-6">
+            <!-- Screen 1: Main Menu -->
+            <div id="screen-1" class="screen-transition nature-bg rounded-3xl p-8 min-h-96">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-green-800 mb-2">Menu Utama</h2>
+                    <p class="text-green-700">Pilih petualanganmu!</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <button onclick="goToScreen(2)" class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                        <div class="text-4xl mb-3">🌱</div>
+                        <h3 class="font-semibold text-gray-800">Mulai Bermain</h3>
+                    </button>
+                    <button onclick="goToScreen(6)" class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                        <div class="text-4xl mb-3">📘</div>
+                        <h3 class="font-semibold text-gray-800">Edukasi Lingkungan</h3>
+                    </button>
+                    <button onclick="goToScreen(7)" class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                        <div class="text-4xl mb-3">⚡</div>
+                        <h3 class="font-semibold text-gray-800">Tantangan Harian</h3>
+                    </button>
+                    <button onclick="goToScreen(8)" class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                        <div class="text-4xl mb-3">🏆</div>
+                        <h3 class="font-semibold text-gray-800">Profil & Pencapaian</h3>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen 2: Level 1 - Waste Management -->
+            <div id="screen-2" class="screen-transition bg-gradient-to-br from-yellow-300 to-green-400 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-green-800 mb-2">Level 1: Kebersihan Lingkungan</h2>
+                    <p class="text-green-700">Drag sampah ke tempat sampah yang tepat!</p>
+                    <div class="mt-2">
+                        <span class="bg-white px-4 py-2 rounded-full text-sm font-semibold">
+                            Skor: <span id="game-score">0</span> | Target: 100
+                        </span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="bg-green-500 rounded-lg p-4 text-center text-white drop-zone" data-type="organic">
+                        <div class="text-2xl mb-2">🗑️</div>
+                        <p class="text-sm font-semibold">Organik</p>
+                    </div>
+                    <div class="bg-blue-500 rounded-lg p-4 text-center text-white drop-zone" data-type="inorganic">
+                        <div class="text-2xl mb-2">🗑️</div>
+                        <p class="text-sm font-semibold">Anorganik</p>
+                    </div>
+                    <div class="bg-red-500 rounded-lg p-4 text-center text-white drop-zone" data-type="hazardous">
+                        <div class="text-2xl mb-2">🗑️</div>
+                        <p class="text-sm font-semibold">B3</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <h3 class="font-semibold mb-4">Sampah yang harus dipilah:</h3>
+                    <div id="waste-items" class="grid grid-cols-4 gap-3 mb-4">
+                        <!-- Waste items will be generated here -->
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <button onclick="generateWasteItems()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            🔄 Item Baru
+                        </button>
+                        <button onclick="goToScreen(1)" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            ← Kembali
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 3: Level 2 - Green Energy -->
+            <div id="screen-3" class="screen-transition eco-gradient rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6 text-white">
+                    <h2 class="text-2xl font-bold mb-2">Level 2: Energi Hijau</h2>
+                    <p>Bangun rumah ramah lingkungan!</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <h3 class="font-semibold mb-4">Pilih Fitur Rumah:</h3>
+                            <div class="space-y-3">
+                                <button onclick="addHouseFeature('solar')" class="w-full bg-yellow-400 text-yellow-900 p-3 rounded-lg hover:bg-yellow-500 transition-colors">
+                                    ☀️ Panel Surya (+20 poin)
+                                </button>
+                                <button onclick="addHouseFeature('garden')" class="w-full bg-green-400 text-green-900 p-3 rounded-lg hover:bg-green-500 transition-colors">
+                                    🌳 Taman Vertikal (+15 poin)
+                                </button>
+                                <button onclick="addHouseFeature('bike')" class="w-full bg-blue-400 text-blue-900 p-3 rounded-lg hover:bg-blue-500 transition-colors">
+                                    🚲 Sepeda Listrik (+10 poin)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-semibold mb-4">Rumahmu:</h3>
+                            <div class="bg-green-50 rounded-lg p-6 min-h-32">
+                                <div class="text-6xl mb-2">🏠</div>
+                                <div id="house-features" class="text-2xl"></div>
+                            </div>
+                            <div class="mt-4 p-3 bg-green-100 rounded-lg">
+                                <p class="text-green-800 font-semibold">Skor Bumi: 🌍 <span id="earth-score">0</span>/100</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="goToScreen(1)" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 4: Avatar Selection -->
+            <div id="screen-4" class="screen-transition bg-gradient-to-br from-purple-400 to-pink-400 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-white mb-2">Pilih Karaktermu</h2>
+                    <p class="text-white opacity-90">Pilih karaktermu untuk jadi EcoHero!</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div onclick="selectAvatar('boy')" class="bg-white rounded-2xl p-6 text-center hover:scale-105 transition-transform cursor-pointer avatar-option">
+                        <div class="text-6xl mb-4">👦</div>
+                        <h3 class="font-semibold mb-2">Eco Boy</h3>
+                        <div class="text-sm text-gray-600">
+                            <p>🚴 Sepeda Listrik</p>
+                            <p>♻️ Kaos Daur Ulang</p>
+                            <p>🚰 Botol Minum Sendiri</p>
+                        </div>
+                    </div>
+                    <div onclick="selectAvatar('girl')" class="bg-white rounded-2xl p-6 text-center hover:scale-105 transition-transform cursor-pointer avatar-option">
+                        <div class="text-6xl mb-4">👧</div>
+                        <h3 class="font-semibold mb-2">Eco Girl</h3>
+                        <div class="text-sm text-gray-600">
+                            <p>🌱 Tas Ramah Lingkungan</p>
+                            <p>🌿 Outfit Organik</p>
+                            <p>💚 Aksesoris Hijau</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button onclick="goToScreen(1)" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors">
+                        Lanjutkan ke Game! ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen 5: Profile & Achievements -->
+            <div id="screen-5" class="screen-transition bg-gradient-to-br from-indigo-400 to-purple-500 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6 text-white">
+                    <h2 class="text-2xl font-bold mb-2">Profil & Pencapaian 👤</h2>
+                    <p>Lihat progress dan statistikmu!</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div id="user-avatar" class="text-6xl mb-4">👦</div>
+                            <h3 id="profile-name" class="text-xl font-bold mb-2"></h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="bg-green-100 p-2 rounded">
+                                    <span class="font-semibold">Total Poin:</span> <span id="profile-score">0</span>
+                                </div>
+                                <div class="bg-blue-100 p-2 rounded">
+                                    <span class="font-semibold">Level:</span> <span id="user-level">1</span>
+                                </div>
+                                <div class="bg-yellow-100 p-2 rounded">
+                                    <span class="font-semibold">Badge:</span> <span id="user-badges">3</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">🏅 Badge Koleksi</h4>
+                            <div id="badge-collection" class="grid grid-cols-2 gap-2">
+                                <!-- Badges will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="goToScreen(1)" class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 6: Eco Quiz -->
+            <div id="screen-6" class="screen-transition bg-gradient-to-br from-indigo-400 to-purple-500 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6 text-white">
+                    <h2 class="text-2xl font-bold mb-2">Eco Quiz 🧠</h2>
+                    <p>Test pengetahuan lingkunganmu!</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <div id="quiz-container">
+                        <!-- Quiz content will be generated here -->
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="goToScreen(1)" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 7: Daily Challenges -->
+            <div id="screen-7" class="screen-transition bg-gradient-to-br from-orange-400 to-red-400 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6 text-white">
+                    <h2 class="text-2xl font-bold mb-2">Tantangan Harian ⚡</h2>
+                    <p>Lakukan aksi nyata untuk bumi!</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <div id="daily-challenges" class="space-y-4">
+                        <!-- Daily challenges will be populated here -->
+                    </div>
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg text-center">
+                        <p class="text-blue-800 font-semibold">Total Poin Hari Ini: <span id="daily-points">0</span>/70 🌟</p>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="goToScreen(1)" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 8: Leaderboard -->
+            <div id="screen-8" class="screen-transition bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl p-8 min-h-96 hidden">
+                <div class="text-center mb-6 text-white">
+                    <h2 class="text-2xl font-bold mb-2">Leaderboard 🏆</h2>
+                    <p>Lihat posisimu di antara EcoHeroes!</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6">
+                    <div id="leaderboard-list">
+                        <!-- Leaderboard will be populated here -->
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button onclick="goToScreen(1)" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            ← Kembali ke Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation using localStorage
+        class EcoHeroDatabase {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('ecoHeroUsers')) || {};
+                this.currentUser = localStorage.getItem('currentUser') || null;
+                this.leaderboard = JSON.parse(localStorage.getItem('leaderboard')) || [];
+            }
+
+            saveUsers() {
+                localStorage.setItem('ecoHeroUsers', JSON.stringify(this.users));
+            }
+
+            saveLeaderboard() {
+                localStorage.setItem('leaderboard', JSON.stringify(this.leaderboard));
+            }
+
+            registerUser(userData) {
+                if (this.users[userData.username]) {
+                    return { success: false, message: 'Username sudah digunakan!' };
+                }
+
+                this.users[userData.username] = {
+                    name: userData.name,
+                    email: userData.email,
+                    password: userData.password,
+                    score: 0,
+                    level: 1,
+                    avatar: 'boy',
+                    badges: [],
+                    dailyChallenges: {},
+                    gameProgress: {
+                        wasteManagement: 0,
+                        greenEnergy: 0,
+                        quizScore: 0
+                    },
+                    joinDate: new Date().toISOString()
+                };
+
+                this.saveUsers();
+                return { success: true, message: 'Akun berhasil dibuat!' };
+            }
+
+            loginUser(username, password) {
+                if (!this.users[username]) {
+                    return { success: false, message: 'Username tidak ditemukan!' };
+                }
+
+                if (this.users[username].password !== password) {
+                    return { success: false, message: 'Password salah!' };
+                }
+
+                this.currentUser = username;
+                localStorage.setItem('currentUser', username);
+                return { success: true, message: 'Login berhasil!' };
+            }
+
+            getCurrentUser() {
+                return this.currentUser ? this.users[this.currentUser] : null;
+            }
+
+            updateUserScore(points) {
+                if (this.currentUser) {
+                    this.users[this.currentUser].score += points;
+                    this.updateLeaderboard();
+                    this.saveUsers();
+                }
+            }
+
+            updateUserData(data) {
+                if (this.currentUser) {
+                    Object.assign(this.users[this.currentUser], data);
+                    this.saveUsers();
+                }
+            }
+
+            updateLeaderboard() {
+                this.leaderboard = Object.entries(this.users)
+                    .map(([username, data]) => ({
+                        username,
+                        name: data.name,
+                        score: data.score
+                    }))
+                    .sort((a, b) => b.score - a.score)
+                    .slice(0, 10);
+                
+                this.saveLeaderboard();
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+            }
+        }
+
+        // Initialize database
+        const db = new EcoHeroDatabase();
+        let currentScreen = 1;
+
+        // Waste management game data
+        const wasteItems = [
+            { emoji: '🍌', type: 'organic', name: 'Kulit Pisang' },
+            { emoji: '🥤', type: 'inorganic', name: 'Botol Plastik' },
+            { emoji: '🔋', type: 'hazardous', name: 'Baterai' },
+            { emoji: '🍎', type: 'organic', name: 'Sisa Apel' },
+            { emoji: '📰', type: 'inorganic', name: 'Kertas Koran' },
+            { emoji: '💡', type: 'hazardous', name: 'Lampu Bekas' },
+            { emoji: '🥬', type: 'organic', name: 'Sayuran Busuk' },
+            { emoji: '🥫', type: 'inorganic', name: 'Kaleng Bekas' }
+        ];
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Berapa lama plastik terurai di alam?",
+                options: ["10-20 tahun", "50-100 tahun", "450-1000 tahun", "5000 tahun"],
+                correct: 2,
+                explanation: "Plastik membutuhkan 450-1000 tahun untuk terurai. Makanya penting banget mengurangi penggunaan plastik sekali pakai!"
+            },
+            {
+                question: "Apa yang dimaksud dengan 3R?",
+                options: ["Reduce, Reuse, Recycle", "Read, Write, Remember", "Run, Rest, Repeat", "Red, Green, Blue"],
+                correct: 0,
+                explanation: "3R adalah Reduce (kurangi), Reuse (gunakan kembali), dan Recycle (daur ulang) - prinsip dasar pengelolaan sampah!"
+            },
+            {
+                question: "Berapa persen oksigen yang dihasilkan hutan Amazon?",
+                options: ["10%", "20%", "30%", "50%"],
+                correct: 1,
+                explanation: "Hutan Amazon menghasilkan sekitar 20% oksigen dunia, makanya disebut 'paru-paru dunia'!"
+            }
+        ];
+
+        // Daily challenges
+        const dailyChallenges = [
+            { id: 1, text: "🚰 Bawa tumbler ke sekolah", points: 10 },
+            { id: 2, text: "🛍️ Kurangi plastik sekali pakai", points: 15 },
+            { id: 3, text: "🚲 Gunakan transportasi ramah lingkungan", points: 20 },
+            { id: 4, text: "🌱 Tanam satu bibit hari ini", points: 25 }
+        ];
+
+        // Authentication functions
+        function showRegister() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('register-name').value,
+                username: document.getElementById('register-username').value,
+                email: document.getElementById('register-email').value,
+                password: document.getElementById('register-password').value
+            };
+
+            const result = db.registerUser(userData);
+            
+            if (result.success) {
+                alert(result.message);
+                showLogin();
+                // Clear form
+                document.getElementById('register-name').value = '';
+                document.getElementById('register-username').value = '';
+                document.getElementById('register-email').value = '';
+                document.getElementById('register-password').value = '';
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const result = db.loginUser(username, password);
+            
+            if (result.success) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                initializeApp();
+            } else {
+                alert(result.message);
+            }
+        }
+
+        function logout() {
+            db.logout();
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            showLogin();
+        }
+
+        function initializeApp() {
+            const user = db.getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-score').textContent = user.score;
+                updateProfile();
+                generateDailyChallenges();
+                updateLeaderboard();
+                generateQuiz();
+                generateWasteItems();
+            }
+        }
+
+        // Game functions
+        function goToScreen(screenNumber) {
+            // Hide all screens
+            for (let i = 1; i <= 8; i++) {
+                const screen = document.getElementById(`screen-${i}`);
+                if (screen) screen.classList.add('hidden');
+            }
+            
+            // Show target screen
+            const targetScreen = document.getElementById(`screen-${screenNumber}`);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                currentScreen = screenNumber;
+            }
+        }
+
+        function selectAvatar(type) {
+            const user = db.getCurrentUser();
+            if (user) {
+                db.updateUserData({ avatar: type });
+                
+                // Visual feedback
+                document.querySelectorAll('.avatar-option').forEach(option => {
+                    option.classList.remove('ring-4', 'ring-green-500');
+                });
+                event.currentTarget.classList.add('ring-4', 'ring-green-500');
+                
+                updateProfile();
+            }
+        }
+
+        function updateProfile() {
+            const user = db.getCurrentUser();
+            if (user) {
+                document.getElementById('profile-name').textContent = user.name;
+                document.getElementById('profile-score').textContent = user.score;
+                document.getElementById('user-level').textContent = Math.floor(user.score / 100) + 1;
+                document.getElementById('user-badges').textContent = user.badges.length;
+                document.getElementById('user-avatar').textContent = user.avatar === 'boy' ? '👦' : '👧';
+                
+                // Update badges
+                const badgeContainer = document.getElementById('badge-collection');
+                const allBadges = [
+                    { id: 'recycler', emoji: '♻️', name: 'Pahlawan Daur Ulang', requirement: 50 },
+                    { id: 'water', emoji: '💧', name: 'Penjaga Air', requirement: 100 },
+                    { id: 'forest', emoji: '🌳', name: 'Sahabat Hutan', requirement: 150 },
+                    { id: 'master', emoji: '🏆', name: 'Eco Master', requirement: 300 }
+                ];
+                
+                badgeContainer.innerHTML = '';
+                allBadges.forEach(badge => {
+                    const earned = user.score >= badge.requirement;
+                    const badgeDiv = document.createElement('div');
+                    badgeDiv.className = `text-center p-2 rounded-lg ${earned ? 'bg-green-100' : 'bg-gray-100 opacity-50'}`;
+                    badgeDiv.innerHTML = `
+                        <div class="text-xl mb-1">${earned ? badge.emoji : '🔒'}</div>
+                        <p class="text-xs font-semibold">${badge.name}</p>
+                    `;
+                    badgeContainer.appendChild(badgeDiv);
+                });
+            }
+        }
+
+        // Waste management game
+        function generateWasteItems() {
+            const container = document.getElementById('waste-items');
+            container.innerHTML = '';
+            
+            // Select 4 random items
+            const selectedItems = wasteItems.sort(() => 0.5 - Math.random()).slice(0, 4);
+            
+            selectedItems.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'text-3xl cursor-pointer hover:scale-110 transition-transform waste-item';
+                itemDiv.textContent = item.emoji;
+                itemDiv.draggable = true;
+                itemDiv.dataset.type = item.type;
+                itemDiv.dataset.name = item.name;
+                
+                itemDiv.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', JSON.stringify({
+                        type: item.type,
+                        name: item.name,
+                        emoji: item.emoji
+                    }));
+                });
+                
+                container.appendChild(itemDiv);
+            });
+            
+            // Setup drop zones
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('ring-4', 'ring-white');
+                });
+                
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('ring-4', 'ring-white');
+                });
+                
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('ring-4', 'ring-white');
+                    
+                    const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+                    const zoneType = zone.dataset.type;
+                    
+                    if (data.type === zoneType) {
+                        // Correct placement
+                        showFeedback(`Benar! ${data.name} masuk ke tempat sampah ${zoneType}`, 'success');
+                        updateGameScore(10);
+                        
+                        // Remove the item
+                        document.querySelector(`[data-name="${data.name}"]`).remove();
+                        
+                        // Check if all items are sorted
+                        if (document.querySelectorAll('.waste-item').length === 0) {
+                            setTimeout(() => {
+                                showFeedback('Level selesai! Kamu hebat! 🎉', 'success');
+                                generateWasteItems();
+                            }, 1000);
+                        }
+                    } else {
+                        // Wrong placement
+                        showFeedback(`Ups! ${data.name} tidak cocok di sini. Coba lagi!`, 'error');
+                    }
+                });
+            });
+        }
+
+        function updateGameScore(points) {
+            const currentScore = parseInt(document.getElementById('game-score').textContent);
+            const newScore = currentScore + points;
+            document.getElementById('game-score').textContent = newScore;
+            
+            // Update user total score
+            db.updateUserScore(points);
+            document.getElementById('user-score').textContent = db.getCurrentUser().score;
+        }
+
+        function showFeedback(message, type) {
+            const feedback = document.createElement('div');
+            feedback.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-lg text-white font-semibold z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            }`;
+            feedback.textContent = message;
+            
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 3000);
+        }
+
+        // Green energy game
+        let houseFeatures = [];
+        let earthScore = 0;
+
+        function addHouseFeature(feature) {
+            if (houseFeatures.includes(feature)) return;
+            
+            houseFeatures.push(feature);
+            
+            const featureEmojis = {
+                solar: '☀️',
+                garden: '🌳',
+                bike: '🚲'
+            };
+            
+            const points = {
+                solar: 20,
+                garden: 15,
+                bike: 10
+            };
+            
+            earthScore += points[feature];
+            
+            document.getElementById('house-features').textContent = 
+                houseFeatures.map(f => featureEmojis[f]).join(' ');
+            document.getElementById('earth-score').textContent = Math.min(earthScore, 100);
+            
+            updateGameScore(points[feature]);
+            showFeedback(`${featureEmojis[feature]} ditambahkan! +${points[feature]} poin`, 'success');
+            
+            if (earthScore >= 100) {
+                setTimeout(() => {
+                    showFeedback('Rumah eco-friendly sempurna! 🏆', 'success');
+                }, 1000);
+            }
+        }
+
+        // Quiz system
+        let currentQuiz = 0;
+
+        function generateQuiz() {
+            const container = document.getElementById('quiz-container');
+            const question = quizQuestions[currentQuiz];
+            
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-4">${question.question}</h3>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <button onclick="answerQuiz(${index})" class="w-full text-left p-3 bg-gray-100 rounded-lg hover:bg-blue-100 transition-colors quiz-option">
+                                ${String.fromCharCode(65 + index)}. ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div id="quiz-feedback" class="hidden p-4 rounded-lg"></div>
+            `;
+        }
+
+        function answerQuiz(selectedIndex) {
+            const question = quizQuestions[currentQuiz];
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+            
+            // Disable all options
+            options.forEach(option => option.disabled = true);
+            
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('bg-green-200', 'border-2', 'border-green-400');
+                feedbackDiv.className = 'p-4 bg-green-50 rounded-lg';
+                feedbackDiv.innerHTML = `<p class="text-green-800"><strong>Benar! 🎉</strong> ${question.explanation}</p>`;
+                updateGameScore(20);
+            } else {
+                options[selectedIndex].classList.add('bg-red-200', 'border-2', 'border-red-400');
+                options[question.correct].classList.add('bg-green-200', 'border-2', 'border-green-400');
+                feedbackDiv.className = 'p-4 bg-red-50 rounded-lg';
+                feedbackDiv.innerHTML = `<p class="text-red-800"><strong>Salah!</strong> ${question.explanation}</p>`;
+            }
+            
+            feedbackDiv.classList.remove('hidden');
+            
+            // Next question button
+            setTimeout(() => {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Pertanyaan Selanjutnya';
+                nextBtn.className = 'mt-4 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors';
+                nextBtn.onclick = () => {
+                    currentQuiz = (currentQuiz + 1) % quizQuestions.length;
+                    generateQuiz();
+                };
+                feedbackDiv.appendChild(nextBtn);
+            }, 2000);
+        }
+
+        // Daily challenges
+        function generateDailyChallenges() {
+            const container = document.getElementById('daily-challenges');
+            const user = db.getCurrentUser();
+            const today = new Date().toDateString();
+            
+            if (!user.dailyChallenges[today]) {
+                user.dailyChallenges[today] = {};
+            }
+            
+            container.innerHTML = '';
+            let totalPoints = 0;
+            
+            dailyChallenges.forEach(challenge => {
+                const completed = user.dailyChallenges[today][challenge.id] || false;
+                if (completed) totalPoints += challenge.points;
+                
+                const challengeDiv = document.createElement('div');
+                challengeDiv.className = `flex items-center justify-between p-4 rounded-lg ${
+                    completed ? 'bg-green-50' : 'bg-gray-50'
+                }`;
+                
+                challengeDiv.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${completed ? 'checked' : ''} 
+                               onchange="toggleChallenge(${challenge.id})" 
+                               class="w-5 h-5 text-green-600">
+                        <span>${challenge.text}</span>
+                    </div>
+                    <span class="${completed ? 'text-green-600' : 'text-gray-600'} font-semibold">
+                        +${challenge.points} poin
+                    </span>
+                `;
+                
+                container.appendChild(challengeDiv);
+            });
+            
+            document.getElementById('daily-points').textContent = totalPoints;
+        }
+
+        function toggleChallenge(challengeId) {
+            const user = db.getCurrentUser();
+            const today = new Date().toDateString();
+            const challenge = dailyChallenges.find(c => c.id === challengeId);
+            
+            if (!user.dailyChallenges[today][challengeId]) {
+                user.dailyChallenges[today][challengeId] = true;
+                db.updateUserScore(challenge.points);
+                showFeedback(`Tantangan selesai! +${challenge.points} poin`, 'success');
+            } else {
+                user.dailyChallenges[today][challengeId] = false;
+                db.updateUserScore(-challenge.points);
+            }
+            
+            db.updateUserData({ dailyChallenges: user.dailyChallenges });
+            document.getElementById('user-score').textContent = user.score;
+            generateDailyChallenges();
+        }
+
+        // Leaderboard
+        function updateLeaderboard() {
+            db.updateLeaderboard();
+            const container = document.getElementById('leaderboard-list');
+            const currentUser = db.getCurrentUser();
+            
+            container.innerHTML = '<h3 class="font-semibold mb-4 text-center">🏆 Top EcoHeroes</h3>';
+            
+            const listDiv = document.createElement('div');
+            listDiv.className = 'space-y-3';
+            
+            db.leaderboard.forEach((player, index) => {
+                const isCurrentUser = player.username === db.currentUser;
+                const medals = ['🥇', '🥈', '🥉'];
+                const medal = index < 3 ? medals[index] : '🌟';
+                
+                const playerDiv = document.createElement('div');
+                playerDiv.className = `flex items-center justify-between p-3 rounded-lg ${
+                    isCurrentUser ? 'bg-green-100 border-2 border-green-400' : 
+                    index < 3 ? 'bg-yellow-50' : 'bg-gray-50'
+                }`;
+                
+                playerDiv.innerHTML = `
+                    <span>${medal} ${player.name}${isCurrentUser ? ' (Kamu)' : ''}</span>
+                    <span class="font-semibold">${player.score}</span>
+                `;
+                
+                listDiv.appendChild(playerDiv);
+            });
+            
+            container.appendChild(listDiv);
+        }
+
+        // Initialize app on page load
+        window.addEventListener('load', () => {
+            if (db.currentUser && db.getCurrentUser()) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                initializeApp();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97100848b36dfdba',t:'MTc1NTUwNTY1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
